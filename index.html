@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal File Converter - All-in-One</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon">🔄</div>
+            Universal File Converter
+        </div>
+        <p class="subtitle">Convert between PDF, JPG, PNG, and more. All processing happens locally in your browser—your files never leave your device.</p>
+    </header>
+
+    <div class="container">
+        <div class="tools-grid">
+            <!-- Image Converter -->
+            <div class="tool-card image-converter">
+                <div class="tool-header">
+                    <div class="tool-icon">🖼️</div>
+                    <div>
+                        <div class="tool-title">Image Converter</div>
+                        <div class="tool-description">JPG ↔ PNG, WebP, and more</div>
+                    </div>
+                </div>
+
+                <div class="upload-zone" id="imageUploadZone">
+                    <input type="file" id="imageInput" accept="image/*" multiple>
+                    <div class="upload-icon">📁</div>
+                    <div class="upload-text">Drop images here or click to browse</div>
+                    <div class="upload-hint">Supports JPG, PNG, WebP, GIF, BMP</div>
+                </div>
+
+                <div class="file-preview" id="imagePreview">
+                    <div id="imagePreviewList"></div>
+                </div>
+
+                <div class="controls" id="imageControls" style="display: none;">
+                    <div class="format-selector">
+                        <button class="format-btn active" data-format="png">PNG</button>
+                        <button class="format-btn" data-format="jpeg">JPG</button>
+                        <button class="format-btn" data-format="webp">WebP</button>
+                        <button class="format-btn" data-format="bmp">BMP</button>
+                    </div>
+
+                    <div class="quality-control">
+                        <label>Quality</label>
+                        <div class="slider-container">
+                            <input type="range" id="qualitySlider" min="1" max="100" value="90">
+                            <span class="quality-value" id="qualityValue">90%</span>
+                        </div>
+                    </div>
+
+                    <button class="action-btn btn-secondary" id="convertImagesBtn">
+                        <span>Convert Images</span>
+                    </button>
+                </div>
+
+                <div class="progress-container" id="imageProgress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="imageProgressFill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text" id="imageProgressText">Converting... 0%</div>
+                </div>
+
+                <div class="results" id="imageResults">
+                    <div class="result-grid" id="imageResultGrid"></div>
+                    <button class="download-all-btn" id="downloadAllImages">
+                        <span>⬇️</span> Download All
+                    </button>
+                </div>
+            </div>
+
+            <!-- PDF to Images -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">📄→🖼️</div>
+                    <div>
+                        <div class="tool-title">PDF to Images</div>
+                        <div class="tool-description">Extract pages as JPG/PNG</div>
+                    </div>
+                </div>
+
+                <div class="upload-zone" id="pdfToImageZone">
+                    <input type="file" id="pdfToImageInput" accept=".pdf">
+                    <div class="upload-icon">📄</div>
+                    <div class="upload-text">Drop PDF file here or click to browse</div>
+                    <div class="upload-hint">Convert each page to image format</div>
+                </div>
+
+                <div class="file-preview" id="pdfToImagePreview"></div>
+
+                <div class="controls" id="pdfToImageControls" style="display: none;">
+                    <div class="format-selector">
+                        <button class="format-btn active" data-format="png">PNG</button>
+                        <button class="format-btn" data-format="jpeg">JPG</button>
+                    </div>
+
+                    <div class="quality-control">
+                        <label>Scale</label>
+                        <div class="slider-container">
+                            <input type="range" id="pdfScaleSlider" min="1" max="3" step="0.5" value="1.5">
+                            <span class="quality-value" id="pdfScaleValue">1.5x</span>
+                        </div>
+                    </div>
+
+                    <button class="action-btn btn-primary" id="convertPdfBtn">
+                        <span>Extract Images</span>
+                    </button>
+                </div>
+
+                <div class="progress-container" id="pdfToImageProgress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="pdfToImageProgressFill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text" id="pdfToImageProgressText">Processing... 0%</div>
+                </div>
+
+                <div class="results" id="pdfToImageResults"></div>
+            </div>
+
+            <!-- Images to PDF -->
+            <div class="tool-card pdf-creator">
+                <div class="tool-header">
+                    <div class="tool-icon">🖼️→📄</div>
+                    <div>
+                        <div class="tool-title">Images to PDF</div>
+                        <div class="tool-description">Combine images into single PDF</div>
+                    </div>
+                </div>
+
+                <div class="upload-zone" id="imagesToPdfZone">
+                    <input type="file" id="imagesToPdfInput" accept="image/*" multiple>
+                    <div class="upload-icon">🖼️</div>
+                    <div class="upload-text">Drop images here or click to browse</div>
+                    <div class="upload-hint">Select multiple images to merge</div>
+                </div>
+
+                <div class="file-preview" id="imagesToPdfPreview">
+                    <div id="imagesToPdfList"></div>
+                </div>
+
+                <div class="controls" id="imagesToPdfControls" style="display: none;">
+                    <div class="quality-control">
+                        <label>Page Size</label>
+                        <div class="format-selector" style="flex: 1;">
+                            <button class="format-btn active" data-size="a4">A4</button>
+                            <button class="format-btn" data-size="letter">Letter</button>
+                            <button class="format-btn" data-size="original">Original</button>
+                        </div>
+                    </div>
+
+                    <button class="action-btn btn-tertiary" id="createPdfBtn">
+                        <span>Create PDF</span>
+                    </button>
+                </div>
+
+                <div class="progress-container" id="imagesToPdfProgress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="imagesToPdfProgressFill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text" id="imagesToPdfProgressText">Creating PDF... 0%</div>
+                </div>
+
+                <div class="results" id="imagesToPdfResults"></div>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <div class="feature-title">100% Private</div>
+                <div class="feature-desc">All processing happens locally in your browser. Your files are never uploaded to any server.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Lightning Fast</div>
+                <div class="feature-desc">Utilizes modern browser APIs for high-performance conversion without waiting.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🆓</div>
+                <div class="feature-title">Completely Free</div>
+                <div class="feature-desc">No watermarks, no limits, no registration required. Use it as much as you need.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <div class="feature-title">Works Everywhere</div>
+                <div class="feature-desc">Responsive design works on desktop, tablet, and mobile devices seamlessly.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+   <script src="script.js"></script>
+</body>
+</html>
